@@ -18,10 +18,10 @@ Proyek ini bertujuan untuk merancang, mengimplementasikan, dan mengevaluasi mode
 
 | No | Nama Lengkap | NIM | Peran Utama | Rincian Jobdesk |
 |:--:|:-------------|:---:|:------------|:----------------|
-| 1 | **Anisa Nur Rohmah** | M0403241063 | **Anggota A** | Formulasi masalah, tinjauan teoretis metode (ANN/MLP), dan perancangan protokol eksperimen |
+| 1 | **Anisa Nur Rohmah** | M0403241035 | **Anggota A** | Formulasi masalah, tinjauan teoretis metode (ANN/MLP), dan perancangan protokol eksperimen |
 | 2 | **Nugraheni Dwi Ayu Putri** | M0403241012 | **Anggota B** | Pengumpulan dataset, audit integritas data, praproses (*stratified splitting*, *scaling* tanpa kebocoran data) |
 | 3 | **Maulana Syarif Hidayatullah** | M0403241049 | **Anggota C** | Implementasi kode arsitektur MLP, eksekusi eksperimen E1–E3, reproduksibilitas, evaluasi final *test set* |
-| 4 | **Suryani Prayudia Handayani** | M0403241035 | **Anggota D** | Evaluasi metrik, visualisasi kurva *loss*, analisis *confusion matrix*, serta integrasi laporan & presentasi |
+| 4 | **Suryani Prayudia Handayani** | M0403241063 | **Anggota D** | Evaluasi metrik, visualisasi kurva *loss*, analisis *confusion matrix*, serta integrasi laporan & presentasi |
 
 > Dokumentasi detail masing-masing anggota dapat dilihat pada folder [`jobdesk/`](projek_ai/jobdesk/).
 
