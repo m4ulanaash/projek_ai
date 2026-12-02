@@ -1,0 +1,14 @@
+Pemeriksaan,Status,Nilai di data
+Jumlah sampel = 13.611,LULUS,13611
+Jumlah fitur = 16,LULUS,16
+12 fitur dimensi + 4 fitur bentuk menutup seluruh 16 kolom fitur,LULUS,12 + 4
+Semua fitur numerik,LULUS,True
+Tidak ada missing value,LULUS,0
+Tujuh kelas sesuai dokumentasi dataset,LULUS,"['BARBUNYA', 'BOMBAY', 'CALI', 'DERMASON', 'HOROZ', 'SEKER', 'SIRA']"
+Kelas tidak seimbang (rasio terbesar:terkecil > 3),LULUS,6.79
+Kelas terkecil adalah BOMBAY,LULUS,BOMBAY
+Seed = 42,LULUS,42
+Split 60/20/20 (selisih maksimal 1 baris),LULUS,8166/2722/2723
+"Split stratified (proporsi kelas antar bagian selisih < 0,5 poin persen)",LULUS,0.04
+Scaler di-fit hanya pada data latih,LULUS,8166
+"Data latih terstandardisasi (mean ~ 0, std ~ 1)",LULUS,ok

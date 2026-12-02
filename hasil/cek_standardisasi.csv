@@ -1,0 +1,17 @@
+,mean latih,std latih,mean val,mean uji
+Area,0.0,1.0,0.0098,0.0093
+Perimeter,-0.0,1.0,0.0132,0.0083
+MajorAxisLength,0.0,1.0,0.0112,0.009
+MinorAxisLength,-0.0,1.0,0.0095,0.0087
+AspectRation,0.0,1.0,0.0039,0.0039
+Eccentricity,-0.0,1.0,0.0024,-0.0056
+ConvexArea,0.0,1.0,0.01,0.0092
+EquivDiameter,-0.0,1.0,0.0109,0.0089
+Extent,0.0,1.0,0.0109,0.0291
+Solidity,0.0,1.0,-0.0099,0.0313
+roundness,-0.0,1.0,-0.0142,0.0045
+Compactness,0.0,1.0,-0.0027,0.0002
+ShapeFactor1,0.0,1.0,-0.0123,-0.0072
+ShapeFactor2,0.0,1.0,-0.0063,-0.002
+ShapeFactor3,-0.0,1.0,-0.0024,0.0014
+ShapeFactor4,0.0,1.0,0.0083,0.0115
