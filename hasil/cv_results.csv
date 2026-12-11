@@ -1,0 +1,11 @@
+skenario,model,cv_train_acc,cv_val_acc,cv_val_acc_std,gap_acc,cv_train_macro_f1,cv_val_macro_f1,cv_val_macro_f1_std,gap_macro_f1,status_fit,waktu_cv_detik
+Tanpa Resampling,"E1_MLP_(16,)",0.9367,0.9296,0.0057,0.0071,0.948,0.9411,0.0046,0.0069,Good Fit (Generalisasi Baik),20.48
+Tanpa Resampling,"E1_MLP_(64,)",0.9467,0.933,0.0041,0.0137,0.9572,0.9443,0.0034,0.0129,Good Fit (Generalisasi Baik),25.27
+Tanpa Resampling,"E1_MLP_(64, 32)",0.9539,0.9282,0.0044,0.0256,0.9634,0.9402,0.0034,0.0233,Overfitting Ringan,28.47
+Tanpa Resampling,"E2_MLP_(64,)_lr_0.01",0.9474,0.9318,0.009,0.0156,0.9581,0.9436,0.0073,0.0145,Good Fit (Generalisasi Baik),7.72
+Tanpa Resampling,E3_Baseline_DecisionTree,1.0,0.8975,0.0054,0.1025,1.0,0.9115,0.0049,0.0885,Overfitting Signifikan,0.69
+SMOTE,"E1_MLP_(16,)",0.9354,0.9275,0.0035,0.0079,0.9472,0.9395,0.0024,0.0076,Good Fit (Generalisasi Baik),22.26
+SMOTE,"E1_MLP_(64,)",0.949,0.9303,0.0039,0.0186,0.9601,0.9419,0.0041,0.0182,Good Fit (Generalisasi Baik),33.1
+SMOTE,"E1_MLP_(64, 32)",0.9608,0.9275,0.0041,0.0333,0.9706,0.9392,0.0036,0.0314,Overfitting Ringan,40.37
+SMOTE,"E2_MLP_(64,)_lr_0.01",0.9466,0.9252,0.0049,0.0214,0.9575,0.9368,0.0048,0.0206,Overfitting Ringan,9.59
+SMOTE,E3_Baseline_DecisionTree,1.0,0.8951,0.0058,0.1049,1.0,0.9105,0.0062,0.0895,Overfitting Signifikan,0.8
