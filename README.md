@@ -54,10 +54,10 @@ projek_ai/
 │   └── hasil_uji_final.json               # Hasil evaluasi final model terpilih pada data uji
 │
 └── jobdesk/                               # Log kontribusi & rincian tugas per anggota
-    ├── jobdesk_A.md                       # Formulasi & Desain Eksperimen (Suryani P. H.)
+    ├── jobdesk_A.md                       # Formulasi & Desain Eksperimen (Anisa N. R.)
     ├── jobdesk_B.md                       # Manajemen Data & Praproses (Nugraheni D. A. P.)
     ├── jobdesk_C.md                       # Implementasi Model & Komputasi (Maulana S. H.)
-    └── jobdesk_D.md                       # Evaluasi & Visualisasi Hasil (Anisa N. R.)
+    └── jobdesk_D.md                       # Evaluasi & Visualisasi Hasil (Suryani P. H.)
 ```
 
 ---
