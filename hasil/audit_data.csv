@@ -1,7 +1,8 @@
 Pemeriksaan,Hasil
-Jumlah sampel,13611
+Jumlah sampel awal,13611
 Jumlah fitur,16
 Jumlah kelas,7
 Missing value,0
-Baris duplikat (seluruh kolom),68
+Baris duplikat eksak (seluruh kolom),68
+Jumlah sampel setelah cleaning,13543
 Semua fitur numerik,True
