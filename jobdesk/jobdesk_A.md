@@ -46,7 +46,7 @@ Diberikan himpunan data berlabel $\mathcal{D} = \{(\mathbf{x}_i, y_i)\}_{i=1}^N$
 
 | Skenario | Fokus Uji | Konfigurasi Model | Parameter Tetap | Tujuan Evaluasi |
 |:---|:---|:---|:---|:---|
-| **E1** | Kapasitas Arsitektur | (1) Hidden Layer `(16,)`<br>(2) Hidden Layer `(64,)`<br>(3) Hidden Layer `(64, 32)` | `solver='adam'`, `activation='relu'`, `lr=0.001`, `max_iter=300`, `random_state=42` | Menemukan kedalaman dan lebar lapisan optimal tanpa *overfitting*. |
+| **E1** | Kapasitas Arsitektur | (1) Hidden Layer `(16,)`<br>(2) Hidden Layer `(64,)`<br>(3) Hidden Layer `(64, 32)` | `solver='adam'`, `activation='relu'`, `lr=0.001`, `max_iter=500`, `random_state=42` | Menemukan kedalaman dan lebar lapisan optimal tanpa *overfitting*. |
 | **E2** | Laju Pembelajaran | `learning_rate_init` = `0.001` vs `0.01` | Arsitektur terbaik dari E1 | Menilai pengaruh *step size* terhadap kestabilan dan kecepatan konvergensi. |
 | **E3** | Model Pembanding | `DecisionTreeClassifier(random_state=42)` | Fitur masukan dan data latih/validasi identik | Membandingkan keunggulan representasi non-linear ANN terhadap model pohon keputusan. |
 | **E4** | Dinamika Pelatihan | Analisis kurva loss (`loss_curve_`) | Seluruh model ANN E1 & E2 | Mengidentifikasi titik jenuh pelatihan dan gejala *plateau* atau osilasi. |
