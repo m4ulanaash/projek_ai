@@ -1,8 +1,8 @@
 # Lembar Kerja & Log Kontribusi: Anggota D
 
 ## 👤 Identitas Anggota
-- **Nama**: Anisa Nur Rohmah
-- **NIM**: M0403241035
+- **Nama**: Suryani Prayudia Handayani
+- **NIM**: M0403241063
 - **Peran**: Anggota D (Evaluasi, Visualisasi, Analisis Hasil, dan Integrasi Dokumentasi)
 - **Mata Kuliah**: KOM1327 Kecerdasan Buatan (TA 2026/2027)
 
