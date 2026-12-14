@@ -54,17 +54,17 @@ projek_ai/
 │   └── hasil_uji_final.json               # Hasil evaluasi final model terpilih pada data uji
 │
 └── jobdesk/                               # Log kontribusi & rincian tugas per anggota
-    ├── jobdesk_A.md                       # Formulasi & Desain Eksperimen (Suryani P. H.)
+    ├── jobdesk_A.md                       # Formulasi & Desain Eksperimen (Anisa N. R.)
     ├── jobdesk_B.md                       # Manajemen Data & Praproses (Nugraheni D. A. P.)
     ├── jobdesk_C.md                       # Implementasi Model & Komputasi (Maulana S. H.)
-    └── jobdesk_D.md                       # Evaluasi & Visualisasi Hasil (Anisa N. R.)
+    └── jobdesk_D.md                       # Evaluasi & Visualisasi Hasil (Suryani P. H.)
 ```
 
 ---
 
 ## 📊 Dataset & Fitur
 
-Dataset yang digunakan adalah **UCI Dry Bean Dataset** ([UCI Machine Learning Repository #602](https://archive.ics.uci.edu/dataset/602/dry+bean+dataset)) yang terdiri atas **13.611 baris** data terverifikasi.
+Dataset yang digunakan adalah **UCI Dry Bean Dataset** ([UCI Machine Learning Repository #602](https://archive.ics.uci.edu/dataset/602/dry+bean+dataset)) yang awalnya terdiri atas **13.611 baris**. Setelah penghapusan **68 baris duplikat eksak** (seluruhnya pada kelas `HOROZ`), dataset bersih berjumlah **13.543 baris** (0 *missing value*, 16 fitur numerik, 7 kelas) dengan pembagian *stratified* **8.125 Latih / 2.709 Validasi / 2.709 Uji**.
 
 ### 1. Fitur Masukan (16 Dimensi Morfologi Numerik)
 - **Dimensi & Luas**: `Area`, `Perimeter`, `MajorAxisLength`, `MinorAxisLength`, `ConvexArea`, `EquivDiameter`.

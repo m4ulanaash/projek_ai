@@ -9,9 +9,9 @@
 ---
 
 ## 🎯 Ringkasan Tanggung Jawab
-1. **Akuisisi Dataset**: Mengambil data dari UCI Machine Learning Repository (*Dry Bean Dataset*, ID 602) secara terprogram melalui pustaka `ucimlrepo` serta menyiapkan skema pencadangan (*mirror/local caching*) pada folder `data/`.
-2. **Audit Integritas Data**: Memeriksa volume data (13.611 observasi), tipe data seluruh atribut, keberadaan nilai hilang (*missing values*), duplikasi data, dan distribusi frekuensi setiap kelas target.
-3. **Pemisahan Data (*Dataset Splitting*)**: Membagi data ke dalam tiga himpunan terpisah: **Data Latih (60%)**, **Data Validasi (20%)**, dan **Data Uji (20%)** menggunakan metode *Stratified Sampling* berdasarkan label target dengan `random_state=42`.
+1. **Akuisisi & Audit Integritas Data**: Mengambil data dari UCI Machine Learning Repository (*Dry Bean Dataset*, ID 602), memeriksa volume awal (`13.611` observasi), tipe data seluruh atribut, keberadaan nilai hilang (*missing values*), duplikasi data, dan distribusi frekuensi setiap kelas target.
+2. **Pembersihan Data (*Data Cleaning*) & EDA**: Menghapus `68` baris duplikat eksak (seluruhnya pada kelas `HOROZ`) sebelum pembagian data sehingga tersisa `13.543` baris bersih, serta melakukan *Exploratory Data Analysis* (statistik `min`–`max`, *boxplot* & *outlier* IQR, histogram distribusi & *skewness*, *heatmap* korelasi Pearson, *scatter plot* antarfitur, dan analisis linear vs non-linear) pada folder `hasil/eda/`.
+3. **Pemisahan Data (*Dataset Splitting*)**: Membagi data bersih (`13.543` baris) ke dalam tiga himpunan terpisah: **Data Latih (`8.125` / 60%)**, **Data Validasi (`2.709` / 20%)**, dan **Data Uji (`2.709` / 20%)** menggunakan metode *Stratified Sampling* berdasarkan label target dengan `random_state=42`, serta memverifikasi `0` duplikat lintas *split*.
 4. **Standardisasi & Pencegahan Kebocoran Data (*Anti-Data Leakage*)**: Menerapkan transformasi `StandardScaler` di mana parameter statistik ($\mu$ dan $\sigma$) **hanya dihitung (*fit*) pada data latih**, kemudian diterapkan (*transform*) pada data validasi dan uji.
 
 ---
@@ -20,7 +20,7 @@
 
 ### 1. Profil Dataset
 - **Sumber Data**: UCI Machine Learning Repository (Dataset ID: 602).
-- **Jumlah Observasi**: 13.611 baris data biji kacang.
+- **Jumlah Observasi**: `13.611` baris awal $\rightarrow$ `68` duplikat eksak dihapus (`HOROZ`) $\rightarrow$ **`13.543` baris bersih** (`8.125` latih / `2.709` validasi / `2.709` uji).
 - **Jumlah Fitur**: 16 fitur numerik bertipe `float64` / `int64`.
 - **Target**: 7 kelas kategorikal jenis kacang kering.
 
@@ -44,15 +44,15 @@
 | 15 | `ShapeFactor3` | Float | Faktor bentuk dimensi 3 ($\text{Area} / (L_{maj}/2)^2 \cdot \pi$). |
 | 16 | `ShapeFactor4` | Float | Faktor bentuk dimensi 4 ($\text{Area} / ((L_{maj}/2) \cdot (L_{min}/2) \cdot \pi)$). |
 
-### 3. Distribusi Kelas Target
-Kelas memiliki variasi jumlah sampel alami (*imbalanced* moderat):
-1. `DERMASON`: 3.546 sampel (~26.05%)
-2. `SIRA`: 2.636 sampel (~19.37%)
-3. `SEKER`: 2.027 sampel (~14.89%)
-4. `HOROZ`: 1.928 sampel (~14.16%)
-5. `CALI`: 1.630 sampel (~11.98%)
-6. `BARBUNYA`: 1.322 sampel (~9.71%)
-7. `BOMBAY`: 522 sampel (~3.84%)
+### 3. Distribusi Kelas Target (Setelah Cleaning, N = 13.543)
+Kelas memiliki variasi jumlah sampel alami (*imbalanced* moderat, rasio 6,79 : 1):
+1. `DERMASON`: 3.546 sampel (26,18%)
+2. `SIRA`: 2.636 sampel (19,46%)
+3. `SEKER`: 2.027 sampel (14,97%)
+4. `HOROZ`: 1.860 sampel (13,73%) — *berkurang 68 baris dari 1.928 setelah cleaning duplikat*
+5. `CALI`: 1.630 sampel (12,04%)
+6. `BARBUNYA`: 1.322 sampel (9,76%)
+7. `BOMBAY`: 522 sampel (3,85%)
 
 ---
 
@@ -88,17 +88,17 @@ X_test_s  = scaler.transform(X_test)       # Transformasi menggunakan parameter 
 
 | Rentang Waktu | Rencana Kerja Anggota B | Realisasi & Bukti Kontribusi | Status |
 |:---|:---|:---|:---:|
-| **26 – 30 Nov** | Unduh dataset, lakukan pemeriksaan statistik awal, susun modul split data dan *scaling* | Dataset berhasil diambil, disimpan lokal di `data/dry_bean.csv`, modul praproses divalidasi | Selesai |
-| **1 – 6 Des** | Finalisasi pipeline praproses data, dokumentasikan struktur input pada `projek/01_data_audit_prep.ipynb` | Verifikasi integritas data: 0 missing values, memastikan tidak terjadi kebocoran statistik mean/std | Selesai |
-| **7 – 10 Des** | Tinjau ulang representasi data, verifikasi kestabilan array data hasil scaling untuk eksperimen E1–E3 | Koordinasi dengan Anggota C untuk memastikan konsistensi dimensi array input $(N, 16)$ | Selesai |
-| **11 Des** | Tinjauan silang (*peer review*) laporan, pengecekan reproduksibilitas pemuatan data | Memastikan skrip pengunduhan fallback berjalan baik jika API UCI mengalami *downtime* | Selesai |
-| **12 Des** | Pembersihan folder artefak data dan pengarsipan luaran proyek | Berkas data bersih dan terorganisir | Siap |
+| **26 – 30 Nov** | Unduh dataset, lakukan pemeriksaan statistik awal, susun modul split data dan *scaling* | Dataset diambil dari UCI/lokal (`data/dry_bean.csv`), rancangan `01_data_audit_prep.ipynb` disiapkan | Selesai |
+| **1 – 6 Des** | Implementasi pipeline audit data, *stratified split* 60/20/20, dan `StandardScaler` | Notebook `01_data_audit_prep.ipynb` versi awal di-push (commit `25c62ce`); verifikasi konsistensi parameter `src/config.py` dengan notebook 02; penyusunan Slide 4 & 5 | Selesai |
+| **7 – 11 Des** | Presentasi *progress report* dan peninjauan masukan dosen | Menerima masukan dosen terkait *data cleaning* (hapus duplikat) dan EDA sebelum pelatihan | Selesai |
+| **12 Des** | Revisi notebook `01_data_audit_prep.ipynb`: *cleaning* 68 duplikat, EDA lengkap (`hasil/eda/`), penyelarasan split `8.125/2.709/2.709`, serta pembaruan dokumentasi & slide | Seluruh sel `01_data_audit_prep.ipynb` dijalankan ulang dari awal sampai akhir; 0 duplikat lintas split; grafik & tabel EDA tersimpan di `hasil/eda/`; `jobdesk_B.md` dan `README.md` diperbarui | Selesai |
 
 ---
 
 ## 📋 Checklist Deliverables
-- [x] Salinan berkas lokal `data/dry_bean.csv` berintegritas utuh (13.611 baris).
-- [x] Logika praproses anti-*data leakage* menggunakan `StandardScaler`.
-- [x] Implementasi *stratified split* 60% Train, 20% Val, 20% Test dengan `SEED=42`.
-- [x] Dokumentasi audit data dan penjelasan 16 fitur morfologi di `jobdesk/jobdesk_B.md`.
-- [x] Pengecekan kompatibilitas input dengan notebook eksperimen Anggota C.
+- [x] Salinan berkas lokal `data/dry_bean.csv` berintegritas utuh (`13.611` baris awal).
+- [x] *Data cleaning* (penghapusan `68` duplikat eksak $\rightarrow$ `13.543` baris bersih) sebelum pembagian data.
+- [x] EDA lengkap pada data bersih (`hasil/eda/`: statistik `min`–`max`, *boxplot* & *outlier* IQR, distribusi *skewness*, *heatmap* korelasi, *scatter plot*, analisis linear vs non-linear).
+- [x] Implementasi *stratified split* `60/20/20` (`8.125 / 2.709 / 2.709`) dengan `SEED=42` dan verifikasi `0` duplikat lintas *split*.
+- [x] Logika praproses anti-*data leakage* menggunakan `StandardScaler` (*fit* hanya pada data latih).
+- [x] Dokumentasi audit data, cleaning, EDA, dan log kontribusi di `jobdesk/jobdesk_B.md` dan `README.md`.

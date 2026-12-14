@@ -1,0 +1,118 @@
+{
+  "Kasus_Benar_BOMBAY": {
+    "test_index": 93,
+    "kelas_aktual": "BOMBAY",
+    "kelas_prediksi": "BOMBAY",
+    "probabilitas_prediksi": 1.0,
+    "nilai_fitur_asli": {
+      "Area": 178603.0,
+      "Perimeter": 1614.083,
+      "MajorAxisLength": 604.5212,
+      "MinorAxisLength": 377.368,
+      "AspectRation": 1.6019,
+      "Eccentricity": 0.7812,
+      "ConvexArea": 180147.0,
+      "EquivDiameter": 476.8694,
+      "Extent": 0.8122,
+      "Solidity": 0.9914,
+      "roundness": 0.8615,
+      "Compactness": 0.7888,
+      "ShapeFactor1": 0.0034,
+      "ShapeFactor2": 0.0008,
+      "ShapeFactor3": 0.6223,
+      "ShapeFactor4": 0.9968
+    },
+    "kontribusi_fitur_lokal": [
+      {
+        "kondisi_zscore": "ConvexArea > 0.29",
+        "bobot_lime": 0.18547
+      },
+      {
+        "kondisi_zscore": "Area > 0.28",
+        "bobot_lime": 0.14716
+      },
+      {
+        "kondisi_zscore": "Perimeter > 0.57",
+        "bobot_lime": 0.08391
+      },
+      {
+        "kondisi_zscore": "ShapeFactor1 <= -0.58",
+        "bobot_lime": -0.08251
+      },
+      {
+        "kondisi_zscore": "MinorAxisLength > 0.32",
+        "bobot_lime": 0.07552
+      },
+      {
+        "kondisi_zscore": "ShapeFactor2 <= -0.94",
+        "bobot_lime": -0.06332
+      },
+      {
+        "kondisi_zscore": "MajorAxisLength > 0.66",
+        "bobot_lime": 0.04395
+      },
+      {
+        "kondisi_zscore": "0.15 < Eccentricity <= 0.64",
+        "bobot_lime": -0.02698
+      }
+    ]
+  },
+  "Kasus_Salah_SIRA_ke_DERMASON": {
+    "test_index": 44,
+    "kelas_aktual": "SIRA",
+    "kelas_prediksi": "DERMASON",
+    "probabilitas_prediksi": 0.5457,
+    "nilai_fitur_asli": {
+      "Area": 39102.0,
+      "Perimeter": 749.899,
+      "MajorAxisLength": 286.7013,
+      "MinorAxisLength": 173.9707,
+      "AspectRation": 1.648,
+      "Eccentricity": 0.7949,
+      "ConvexArea": 39544.0,
+      "EquivDiameter": 223.1282,
+      "Extent": 0.7253,
+      "Solidity": 0.9888,
+      "roundness": 0.8738,
+      "Compactness": 0.7783,
+      "ShapeFactor1": 0.0073,
+      "ShapeFactor2": 0.0017,
+      "ShapeFactor3": 0.6057,
+      "ShapeFactor4": 0.9982
+    },
+    "kontribusi_fitur_lokal": [
+      {
+        "kondisi_zscore": "ShapeFactor1 > 0.63",
+        "bobot_lime": 0.24599
+      },
+      {
+        "kondisi_zscore": "MinorAxisLength <= -0.59",
+        "bobot_lime": 0.08015
+      },
+      {
+        "kondisi_zscore": "-0.94 < ShapeFactor2 <= -0.04",
+        "bobot_lime": -0.03992
+      },
+      {
+        "kondisi_zscore": "-0.65 < EquivDiameter <= -0.25",
+        "bobot_lime": 0.03544
+      },
+      {
+        "kondisi_zscore": "-0.71 < Perimeter <= -0.28",
+        "bobot_lime": 0.03104
+      },
+      {
+        "kondisi_zscore": "ShapeFactor4 > 0.65",
+        "bobot_lime": 0.02987
+      },
+      {
+        "kondisi_zscore": "-0.68 < roundness <= 0.17",
+        "bobot_lime": -0.02717
+      },
+      {
+        "kondisi_zscore": "-0.13 < AspectRation <= 0.50",
+        "bobot_lime": 0.02332
+      }
+    ]
+  }
+}

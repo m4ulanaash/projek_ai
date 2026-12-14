@@ -1,0 +1,8 @@
+Fitur 1,Fitur 2,Pearson (Linear),Spearman (Monoton),Selisih |r_s - r_p|
+AspectRation,Compactness,-0.9876,-0.9997,0.0121
+Area,Perimeter,0.9669,0.9917,0.0248
+Area,EquivDiameter,0.985,1.0,0.015
+MajorAxisLength,MinorAxisLength,0.8284,0.6793,0.1491
+ShapeFactor1,ShapeFactor3,-0.005,0.035,0.04
+Eccentricity,Compactness,-0.9703,-0.9997,0.0294
+Solidity,roundness,0.6097,0.6458,0.0361

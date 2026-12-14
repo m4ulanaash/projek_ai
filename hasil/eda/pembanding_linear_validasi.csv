@@ -1,0 +1,2 @@
+Model,Split Evaluasi,Accuracy,Macro-F1
+Logistic Regression (Pembanding Linear Awal),Validasi,0.9262,0.9395
